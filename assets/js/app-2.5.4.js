@@ -331,13 +331,11 @@ window.onload = function() {
   openSpeedtestShow.prototype.pingResults = function(data, Display) {
     var ShowData = data;
     if (Display === "Ping") {
-      if (ShowData >= 1 && ShowData < 10000) {
+      if (ShowData >= 2 && ShowData < 10000) {
         this.pingResult.el.textContent = Math.floor(ShowData);
         this.pingMobres.el.textContent = Math.floor(ShowData);
-      } else if (ShowData >= 0 && ShowData < 1) {
-        if (ShowData == 0) {
-          ShowData = 0;
-        }
+      } else if (ShowData >= 0 && ShowData < 2) {
+        ShowData = parseFloat(ShowData).toFixed(1);
         this.pingResult.el.textContent = ShowData;
         this.pingMobres.el.textContent = ShowData;
       }
@@ -365,19 +363,17 @@ window.onload = function() {
   openSpeedtestShow.prototype.jitterResult = function(data, Display) {
     var ShowData = data;
     if (Display === "Jitter") {
-      if (ShowData >= 1 && ShowData < 10000) {
+      if (ShowData >= 2 && ShowData < 10000) {
         this.jitterDesk.el.textContent = Math.floor(ShowData);
-        if (ShowData >= 1 && ShowData < 100) {
+        if (ShowData >= 2 && ShowData < 100) {
           this.JitterResultMon.el.textContent = Math.floor(ShowData);
         }
         if (ShowData >= 100) {
           var kData = (ShowData / 1000).toFixed(1);
           this.JitterResultMon.el.textContent = kData + "k";
         }
-      } else if (ShowData >= 0 && ShowData < 1) {
-        if (ShowData == 0) {
-          ShowData = 0;
-        }
+      } else if (ShowData >= 0 && ShowData < 2) {
+        ShowData = parseFloat(ShowData).toFixed(1);
         this.jitterDesk.el.textContent = ShowData;
         this.JitterResultMon.el.textContent = ShowData;
       }
@@ -404,12 +400,10 @@ window.onload = function() {
       return;
     }
     if (Display === "Ping") {
-      if (ShowData >= 1 && ShowData < 10000) {
+      if (ShowData >= 2 && ShowData < 10000) {
         this.oDoLiveSpeed.el.textContent = Math.floor(ShowData);
-      } else if (ShowData >= 0 && ShowData < 1) {
-        if (ShowData == 0) {
-          ShowData = 0;
-        }
+      } else if (ShowData >= 0 && ShowData < 2) {
+        ShowData = parseFloat(ShowData).toFixed(1);
         this.oDoLiveSpeed.el.textContent = ShowData;
       }
     } else {
@@ -1322,7 +1316,7 @@ window.onload = function() {
         ReQ.send();
         ReQ.onload = function() {
           if (this.status === 200 && this.readyState === 4) {
-            var endTime = Math.floor(window.performance.now() - startTime);
+            var endTime = parseFloat((window.performance.now() - startTime).toFixed(1));
             var perfNum = performance.getEntries();
             perfNum = perfNum[perfNum.length - 1];
             var perfPing;
