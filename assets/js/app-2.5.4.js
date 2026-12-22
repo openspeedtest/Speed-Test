@@ -68,6 +68,8 @@ window.onload = function() {
     this.ConnectErrorMob = _("ConnectErrorMob");
     this.ConnectErrorDesk = _("ConnectErrorDesk");
     this.downResult = _("downResult");
+    this.unitDivisor = 1;
+    this.unitLabel = "Mbps";
     this.upRestxt = _("upRestxt");
     this.pingResult = _("pingResult");
     this.jitterDesk = _("jitterDesk");
@@ -313,6 +315,7 @@ window.onload = function() {
     this.ConnectErrorDesk.el.style.display = "block";
   };
   openSpeedtestShow.prototype.uploadResult = function(upload) {
+    upload = upload / this.unitDivisor;
     if (upload < 1) {
       this.upRestxt.el.textContent = upload.toFixed(3);
     }
@@ -347,6 +350,7 @@ window.onload = function() {
     }
   };
   openSpeedtestShow.prototype.downloadResult = function(download) {
+    download = download / this.unitDivisor;
     if (download < 1) {
       this.downResult.el.textContent = download.toFixed(3);
     }
@@ -413,16 +417,17 @@ window.onload = function() {
         this.oDoLiveSpeed.el.textContent = ShowData;
       }
     } else {
-      if (ShowData == 0) {
-        var speed = ShowData.toFixed(0);
+      var shownSpeed = ShowData / this.unitDivisor;
+      if (shownSpeed == 0) {
+        var speed = shownSpeed.toFixed(0);
         this.oDoLiveSpeed.el.textContent = speed;
       }
-      if (ShowData <= 1 && ShowData > 0) {
-        var speed = ShowData.toFixed(3);
+      if (shownSpeed <= 1 && shownSpeed > 0) {
+        var speed = shownSpeed.toFixed(3);
         this.oDoLiveSpeed.el.textContent = speed;
       }
-      if (ShowData > 1) {
-        var speed = ShowData.toFixed(1);
+      if (shownSpeed > 1) {
+        var speed = shownSpeed.toFixed(1);
         this.oDoLiveSpeed.el.textContent = speed;
       }
       if (ShowData <= 1000) {
@@ -608,6 +613,15 @@ window.onload = function() {
       return params;
     };
     var getCommand = getParams(window.location.href.toLowerCase());
+    var unitParam = typeof getCommand.unit === "string" ? getCommand.unit : getCommand.u;
+    if (unitParam === "megabytes") {
+      Show.unitDivisor = 8;
+      Show.unitLabel = "Megabytes per second";
+      var unitTexts = document.querySelectorAll("#downResultC1 .rtextmbms, #upResultC2 .rtextmbms");
+      for (var ui = 0; ui < unitTexts.length; ui++) {
+        unitTexts[ui].textContent = "Megabytes per second";
+      }
+    }
     if (setPingSamples) {
       if (typeof getCommand.ping === "string" || typeof getCommand.p === "string") {
         var setPing;
@@ -928,7 +942,7 @@ window.onload = function() {
           }
           downloadTimeing = (window.performance.now() - downloadTime) / 1000;
           reportCurrentSpeed("dl");
-          Show.showStatus("Mbps download");
+          Show.showStatus(Show.unitLabel + " download");
           Show.mainGaugeProgress(currentSpeed);
           Show.LiveSpeed(currentSpeed);
           Show.Graph(currentSpeed, 0);
@@ -973,7 +987,7 @@ window.onload = function() {
             Show.progress(false, ulDuration + 2.5);
             ulDuration += extraUTime;
           }
-          Show.showStatus("Mbps upload");
+          Show.showStatus(Show.unitLabel + " upload");
           uploadTimeing = (window.performance.now() - uploadTime) / 1000;
           reportCurrentSpeed("up");
           Show.mainGaugeProgress(currentSpeed);

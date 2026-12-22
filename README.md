@@ -300,6 +300,22 @@ http://192.168.1.5?Ping=500 OR http://192.168.1.5?P=500
 ````
 
 More samples = more accurate representation. `Ping = 500` will send `501` requests to server to find the accurate ping value.
+11. Show speed in megabytes per second instead of megabits per second
+
+  
+
+````
+
+http://192.168.1.5?Unit=Megabytes OR http://192.168.1.5?U=Megabytes
+
+````
+
+By default results are shown in megabits per second (Mbps). Useful for LAN/NAS tests, where file transfers are usually shown in megabytes per second.
+
+Pass `Unit` or `U` as a URL Parameter. The only accepted value is `Megabytes`, spelled out in full so it can not be confused with megabits (the URL is case-insensitive, so `Mb` and `MB` would be the same thing). Speed is still measured in megabits internally and divided by 8 when displayed. Saved results are not affected.
+
+  
+
 Take a look at index.html, you can set a custom ping sample size, threads, upload data size etc.
 
 ## Self-hosted (On-Premise) / (Docker Image/Source Code)
